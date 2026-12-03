@@ -1,0 +1,12 @@
+model,description,MSE,RMSE,MAE,R2,val_MSE
+baseline_mean,завжди середнє з train,9.9428,3.1532,2.3288,-0.0025,
+linear,"nn.Linear, SGD lr=0.1, 300 epochs, full-batch",4.7111,2.1705,1.5758,0.525,4.9745
+linear_l1,"nn.Linear, L1Loss (MAE), SGD lr=0.1, 300 epochs",4.8586,2.2042,1.5276,0.5101,5.0507
+linear_huber,"nn.Linear, HuberLoss(delta=1), SGD lr=0.1, 300 epochs",4.82,2.1954,1.5297,0.514,5.0188
+nn_v1,"64-32 ReLU, Adam lr=0.01, 300 epochs",4.2328,2.0574,1.4507,0.5732,4.4903
+nn_v2,"128-64-32 ReLU, Adam lr=0.01, 300 epochs",4.206,2.0509,1.4559,0.5759,4.4903
+nn_v3,"64-32 Tanh, Adam lr=0.01, 300 epochs",4.1172,2.0291,1.4385,0.5849,4.5144
+nn_v1_lr_0.001,"[64, 32] relu, Adam lr=0.001, 300 epochs",4.5212,2.1263,1.5172,0.5441,4.723
+nn_v1_sgd,"[64, 32] relu, SGD lr=0.01 momentum=0.9, 300 epochs",4.2353,2.058,1.4575,0.573,4.6296
+nn_v1_batch_64,"[64, 32] relu, Adam lr=0.01, 100 epochs, batch=64",4.1578,2.0391,1.4379,0.5808,4.44
+nn_v1_wd_1e-3,"[64, 32] relu, Adam lr=0.01 weight_decay=1e-3, 300 epochs",4.2376,2.0586,1.4519,0.5727,4.4911
